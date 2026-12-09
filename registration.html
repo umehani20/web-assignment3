@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACM Student Society — Membership Request</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <h1>Campus Computing &amp; Culture Society</h1>
+        <nav aria-label="Main Navigation">
+            <a href="index.html">Home</a>
+            <a href="planner.html">Activity Planner</a>
+            <a href="registration.html" class="active">Membership Request</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h2>Society Membership Request Form</h2>
+            <form id="membership-form" novalidate>
+                <fieldset>
+                    <legend>Applicant Information</legend>
+
+                    <div class="form-group">
+                        <label for="full-name">Full Name *</label>
+                        <input type="text" id="full-name" name="fullName" placeholder="e.g., Ayesha Tariq">
+                        <span class="error-text" id="err-name"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">University Email *</label>
+                        <input type="email" id="email" name="email" placeholder="e.g., ayesha@university.edu.pk">
+                        <span class="error-text" id="err-email"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="age">Age (16–65) *</label>
+                        <input type="number" id="age" name="age" placeholder="20">
+                        <span class="error-text" id="err-age"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pref-date">Preferred Orientation Date *</label>
+                        <input type="date" id="pref-date" name="prefDate">
+                        <span class="error-text" id="err-date"></span>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Society Preferences</legend>
+
+                    <div class="form-group">
+                        <label for="wing-select">Primary Society Wing *</label>
+                        <select id="wing-select" name="wing">
+                            <option value="">-- Select a Wing --</option>
+                            <option value="Competition">Competition Wing</option>
+                            <option value="Social Events">Social Events Wing</option>
+                            <option value="Seminars">Seminars &amp; Workshops Wing</option>
+                        </select>
+                        <span class="error-text" id="err-wing"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <p class="group-label">Membership Tier *</p>
+                        <label class="inline-option">
+                            <input type="radio" name="tier" value="General Member" checked> General Member
+                        </label>
+                        <label class="inline-option">
+                            <input type="radio" name="tier" value="Event Volunteer"> Event Volunteer
+                        </label>
+                        <span class="error-text" id="err-tier"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <p class="group-label">Areas of Interest (Select at least one) *</p>
+                        <label class="inline-option">
+                            <input type="checkbox" name="interests" value="Coding Contests"> Coding Contests
+                        </label>
+                        <label class="inline-option">
+                            <input type="checkbox" name="interests" value="Event Management"> Event Management
+                        </label>
+                        <label class="inline-option">
+                            <input type="checkbox" name="interests" value="Tech Talks & Seminars"> Tech Talks &amp;
+                            Seminars
+                        </label>
+                        <span class="error-text" id="err-interests"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="comments">Why do you want to join? (Max 200 characters)</label>
+                        <textarea id="comments" name="comments" rows="3" maxlength="200"
+                            placeholder="Write a short note..."></textarea>
+                        <small id="char-count">0 / 200 characters</small>
+                        <span class="error-text" id="err-comments"></span>
+                    </div>
+                </fieldset>
+
+                <div class="form-buttons">
+                    <button type="submit">Submit Request</button>
+                    <button type="reset" class="btn-secondary">Reset Form</button>
+                </div>
+            </form>
+
+            <section id="submission-summary" class="summary-box hidden"></section>
+        </section>
+    </main>
+
+    <script src="registration.js"></script>
+</body>
+
+</html>

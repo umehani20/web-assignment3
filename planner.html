@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACM Student Society — Activity Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <h1>Campus Computing &amp; Culture Society</h1>
+        <nav aria-label="Main Navigation">
+            <a href="index.html">Home</a>
+            <a href="planner.html" class="active">Activity Planner</a>
+            <a href="registration.html">Membership Request</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- Filter & Search Controls -->
+        <section class="card">
+            <h2>Browse Society Activities</h2>
+            <div class="filter-bar">
+                <label for="search-input">Search by Name:</label>
+                <input type="text" id="search-input" placeholder="e.g., Coding, Bonfire...">
+
+                <label for="category-filter">Category:</label>
+                <select id="category-filter">
+                    <option value="ALL">All Categories</option>
+                    <option value="Competition">Competition</option>
+                    <option value="Social Events">Social Events</option>
+                    <option value="Seminars">Seminars</option>
+                </select>
+
+                <button type="button" id="reset-filters-btn" class="btn-secondary">Reset Filters</button>
+            </div>
+            <p id="planner-feedback" class="feedback-msg"></p>
+            <div id="catalogue-container" class="catalogue-grid"></div>
+        </section>
+
+        <!-- Selected Plan & Quotation -->
+        <section class="card">
+            <div class="plan-header">
+                <h2>Your Selected Activity Plan</h2>
+                <button type="button" id="clear-plan-btn" class="btn-danger">Clear Plan</button>
+            </div>
+
+            <label class="checkbox-inline">
+                <input type="checkbox" id="member-checkbox">
+                I am a registered Society Member (100% activity entry fee waiver; service charge still applies)
+            </label>
+
+            <div class="table-wrapper">
+                <table id="plan-table">
+                    <thead>
+                        <tr>
+                            <th>Activity</th>
+                            <th>Unit Price</th>
+                            <th>Quantity</th>
+                            <th>Item Cost</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="plan-body"></tbody>
+                </table>
+            </div>
+            <p id="empty-plan-msg">No activities selected yet. Add an activity above to begin.</p>
+
+            <!-- Quotation Output -->
+            <section id="quotation-box" class="quotation-panel">
+                <h3>Quotation Summary</h3>
+                <p>Distinct Activities Selected: <strong id="quote-distinct">0</strong></p>
+                <p>Subtotal: <strong id="quote-subtotal">PKR 0.00</strong></p>
+                <p>Discount Applied: <strong id="quote-discount">PKR 0.00</strong></p>
+                <p>Service Charge: <strong id="quote-service">PKR 0.00</strong></p>
+                <p class="total-line">Final Total: <strong id="quote-total">PKR 0.00</strong></p>
+            </section>
+
+            <!-- Budget Checker -->
+            <div class="budget-panel">
+                <h3>Budget Checker</h3>
+                <label for="budget-input">Enter Your Budget (PKR):</label>
+                <input type="text" id="budget-input" placeholder="e.g., 1500">
+                <button type="button" id="check-budget-btn">Check Budget</button>
+                <p id="budget-result" class="budget-status"></p>
+            </div>
+        </section>
+    </main>
+
+    <script src="data.js"></script>
+    <script src="planner.js"></script>
+</body>
+
+</html>

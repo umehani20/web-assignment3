@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACM Student Society — Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <h1>Campus Computing &amp; Culture Society</h1>
+        <nav aria-label="Main Navigation">
+            <a href="index.html" class="active">Home</a>
+            <a href="planner.html">Activity Planner</a>
+            <a href="registration.html">Membership Request</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h2>Welcome to Our Society Portal</h2>
+            <p>
+                Explore upcoming competitions, social events, and technical seminars.
+                Use our interactive planner to estimate participation fees, apply group
+                or member discounts, and check your budget before submitting a membership request.
+            </p>
+            <!-- Required single inline JS event handler -->
+            <button type="button"
+                onclick="alert('Welcome to the Campus Computing & Culture Society! Explore our events and plan your semester.')">
+                Welcome Greeting
+            </button>
+        </section>
+
+        <section class="card">
+            <h2>Activity Catalogue Summary</h2>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <span class="stat-label">Available Activities</span>
+                    <strong id="total-count">0</strong>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Lowest Entry Fee</span>
+                    <strong id="min-price">PKR 0.00</strong>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Highest Entry Fee</span>
+                    <strong id="max-price">PKR 0.00</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="card notice-box">
+            <h2>JavaScript Requirement Notice</h2>
+            <p>
+                The Interactive Activity Planner and Membership Request Form require JavaScript
+                to calculate fees and validate entries. If scripting is disabled in your browser,
+                please contact the society desk at <strong>society-desk@lgu.edu.pk</strong>
+                or visit Room CS-204.
+            </p>
+        </section>
+    </main>
+
+    <!-- Load data.js first so 'activities' is available to the embedded script -->
+    <script src="data.js"></script>
+    <script>
+        // Embedded JavaScript to calculate Home summary from data.js
+        function renderHomeSummary() {
+            const countEl = document.getElementById("total-count");
+            const minEl = document.getElementById("min-price");
+            const maxEl = document.getElementById("max-price");
+
+            if (!activities || activities.length === 0) {
+                return;
+            }
+
+            let lowest = activities[0].price;
+            let highest = activities[0].price;
+
+            for (let i = 1; i < activities.length; i++) {
+                if (activities[i].price < lowest) {
+                    lowest = activities[i].price;
+                }
+                if (activities[i].price > highest) {
+                    highest = activities[i].price;
+                }
+            }
+
+            countEl.textContent = String(activities.length);
+            minEl.textContent = "PKR " + lowest.toFixed(2);
+            maxEl.textContent = "PKR " + highest.toFixed(2);
+        }
+
+        renderHomeSummary();
+    </script>
+</body>
+
+</html>
